@@ -104,8 +104,7 @@ export const projects = [
       'Next.js dashboard for reviewing flagged damage at a glance.',
     ],
     tech: ['Python', 'YOLOv11', 'OpenCV', 'FastAPI', 'Next.js'],
-    // Replace with the RoadRaksha repository link.
-    github: 'https://github.com/SadgirRahul',
+    github: 'https://github.com/SadgirRahul/RoadRaksha',
     demo: null,
   },
 ];
