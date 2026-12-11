@@ -1,17 +1,19 @@
 import Reveal from './Reveal.jsx';
 
-export default function Section({ id, index, kicker, title, intro, children }) {
+// `tag` is the colour class of the section's label, e.g. 'bg-brut-pink'.
+// `className` sets the section's own background band, if any.
+export default function Section({ id, index, kicker, title, intro, tag = 'bg-brut-yellow', className = '', children }) {
   return (
-    <section id={id} className="scroll-mt-20 py-20 sm:py-28">
+    <section id={id} className={`scroll-mt-20 py-16 sm:py-24 ${className}`}>
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <Reveal>
-          <p className="font-mono text-sm text-accent">
-            {index} <span className="text-slate-600">/</span> {kicker}
-          </p>
-          <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-            {title}
-          </h2>
-          {intro && <p className="mt-4 max-w-2xl text-slate-400">{intro}</p>}
+          <span
+            className={`inline-flex items-center gap-2 rounded-md border-3 border-ink px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider shadow-brut-sm ${tag}`}
+          >
+            {index} <span aria-hidden="true">/</span> {kicker}
+          </span>
+          <h2 className="mt-5 font-display text-4xl font-bold tracking-tight sm:text-5xl">{title}</h2>
+          {intro && <p className="mt-4 max-w-2xl text-lg leading-relaxed text-ink-soft">{intro}</p>}
         </Reveal>
         <div className="mt-12">{children}</div>
       </div>

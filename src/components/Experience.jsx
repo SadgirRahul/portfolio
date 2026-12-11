@@ -3,29 +3,53 @@ import Section from './Section.jsx';
 import Reveal from './Reveal.jsx';
 import { experience, certificates } from '../data.js';
 
+// Each certificate card fills with its own colour on hover.
+const hovers = [
+  'hover:bg-brut-yellow',
+  'hover:bg-brut-pink',
+  'hover:bg-brut-blue',
+  'hover:bg-brut-lime',
+  'hover:bg-brut-violet',
+  'hover:bg-brut-orange',
+];
+
+function ColumnTitle({ icon: Icon, color, children }) {
+  return (
+    <h3 className="flex items-center gap-3 font-display text-xl font-bold">
+      <span className={`flex h-9 w-9 items-center justify-center rounded-md border-3 border-ink ${color}`}>
+        <Icon className="h-4 w-4" strokeWidth={2.5} />
+      </span>
+      {children}
+    </h3>
+  );
+}
+
 export default function Experience() {
   return (
-    <Section id="experience" index="04" kicker="Experience" title="Experience & certificates">
-      <div className="grid gap-10 lg:grid-cols-[1fr_1.35fr] [&>*]:min-w-0">
+    <Section id="experience" index="04" kicker="Experience" title="Experience & certificates" tag="bg-brut-lime">
+      <div className="grid gap-12 lg:grid-cols-[1fr_1.35fr] [&>*]:min-w-0">
         <div>
-          <h3 className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-slate-500">
-            <Briefcase className="h-4 w-4" /> Experience
-          </h3>
-          <ol className="mt-5 space-y-5 border-l border-white/10 pl-6">
+          <ColumnTitle icon={Briefcase} color="bg-brut-orange">
+            Experience
+          </ColumnTitle>
+          <ol className="ml-2 mt-6 space-y-6 border-l-3 border-ink pl-7">
             {experience.map((job) => (
               <Reveal as="li" key={job.company} className="relative">
-                <span className="absolute -left-[31px] top-1.5 h-3 w-3 rounded-full border-2 border-accent bg-ink-950" />
-                <div className="card p-6">
-                  <p className="font-mono text-xs text-accent">{job.period}</p>
-                  <h4 className="mt-2 font-display text-lg font-semibold text-white">{job.role}</h4>
-                  <p className="text-sm text-slate-400">{job.company}</p>
-                  <p className="mt-3 text-sm leading-relaxed text-slate-400">{job.summary}</p>
+                <span
+                  className="absolute -left-[38px] top-6 h-4 w-4 rotate-45 border-3 border-ink bg-brut-yellow"
+                  aria-hidden="true"
+                />
+                <div className="brut-card p-6">
+                  <span className="chip bg-brut-lime font-mono">{job.period}</span>
+                  <h4 className="mt-3 font-display text-xl font-bold">{job.role}</h4>
+                  <p className="text-sm font-semibold text-ink-muted">{job.company}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-ink-soft">{job.summary}</p>
                   {job.certificate && (
                     <a
                       href={job.certificate}
                       target="_blank"
                       rel="noreferrer"
-                      className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-accent hover:text-accent-soft"
+                      className="mt-4 inline-flex items-center gap-1 text-sm font-bold underline decoration-brut-pink decoration-[3px] underline-offset-4 hover:bg-brut-yellow"
                     >
                       View certificate <ArrowUpRight className="h-4 w-4" />
                     </a>
@@ -37,23 +61,25 @@ export default function Experience() {
         </div>
 
         <div>
-          <h3 className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-slate-500">
-            <Award className="h-4 w-4" /> Certificates & awards
-          </h3>
-          <div className="mt-5 grid gap-3 sm:grid-cols-2">
+          <ColumnTitle icon={Award} color="bg-brut-pink">
+            Certificates & awards
+          </ColumnTitle>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2">
             {certificates.map((cert, i) => (
-              <Reveal key={cert.title} delay={i * 50}>
+              <Reveal key={cert.title} delay={i * 50} className="h-full">
                 <a
                   href={cert.link}
                   target="_blank"
                   rel="noreferrer"
-                  className="card group flex h-full flex-col p-5 transition hover:border-accent/40"
+                  className={`group flex h-full flex-col rounded-lg border-3 border-ink bg-white p-5 shadow-brut transition-[transform,box-shadow,background-color] duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-brut-md ${hovers[i % hovers.length]}`}
                 >
                   <div className="flex items-start justify-between gap-3">
-                    <p className="text-sm font-semibold leading-snug text-slate-100">{cert.title}</p>
-                    <ArrowUpRight className="h-4 w-4 flex-none text-slate-500 transition group-hover:text-accent" />
+                    <p className="text-sm font-bold leading-snug">{cert.title}</p>
+                    <span className="flex h-7 w-7 flex-none items-center justify-center rounded-md border-2 border-ink bg-paper transition group-hover:bg-white">
+                      <ArrowUpRight className="h-4 w-4" strokeWidth={2.5} />
+                    </span>
                   </div>
-                  <p className="mt-2 text-xs leading-relaxed text-slate-500">{cert.issuer}</p>
+                  <p className="mt-2 text-xs leading-relaxed text-ink-muted group-hover:text-ink">{cert.issuer}</p>
                 </a>
               </Reveal>
             ))}

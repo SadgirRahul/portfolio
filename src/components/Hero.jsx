@@ -2,14 +2,14 @@ import { ArrowRight, Download, MapPin } from 'lucide-react';
 import { profile } from '../data.js';
 import { GithubIcon, LinkedinIcon, LeetcodeIcon } from './BrandIcons.jsx';
 
-const S = ({ children }) => <span className="text-emerald-300">{children}</span>;
-const K = ({ children }) => <span className="text-slate-300">{children}</span>;
-const P = ({ children }) => <span className="text-slate-500">{children}</span>;
+const S = ({ children }) => <span className="text-brut-yellow">{children}</span>;
+const K = ({ children }) => <span className="text-white">{children}</span>;
+const P = ({ children }) => <span className="text-neutral-400">{children}</span>;
 
 function CodeCard() {
   const lines = [
     <>
-      <span className="text-violet-300">const</span> <span className="text-sky-300">rahul</span> <P>=</P> <P>{'{'}</P>
+      <span className="text-brut-pink">const</span> <span className="text-brut-blue">rahul</span> <P>=</P> <P>{'{'}</P>
     </>,
     <>
       {'  '}<K>role</K><P>:</P> <S>'{profile.role}'</S><P>,</P>
@@ -32,17 +32,17 @@ function CodeCard() {
   ];
 
   return (
-    <div className="card relative overflow-hidden shadow-2xl shadow-black/40">
-      <div className="flex items-center gap-2 border-b border-white/[0.06] px-4 py-3">
-        <span className="h-3 w-3 rounded-full bg-red-400/70" />
-        <span className="h-3 w-3 rounded-full bg-amber-300/70" />
-        <span className="h-3 w-3 rounded-full bg-emerald-400/70" />
-        <span className="ml-3 font-mono text-xs text-slate-500">rahul.js</span>
+    <div className="overflow-hidden rounded-xl border-3 border-ink bg-ink shadow-brut-xl">
+      <div className="flex items-center gap-2 border-b-3 border-ink bg-brut-pink px-4 py-3">
+        <span className="h-3.5 w-3.5 rounded-full border-2 border-ink bg-[#ff5f57]" />
+        <span className="h-3.5 w-3.5 rounded-full border-2 border-ink bg-brut-yellow" />
+        <span className="h-3.5 w-3.5 rounded-full border-2 border-ink bg-brut-lime" />
+        <span className="ml-3 font-mono text-xs font-bold">rahul.js</span>
       </div>
       <pre className="overflow-x-auto px-5 py-5 font-mono text-[13px] leading-7 sm:text-sm">
         {lines.map((line, i) => (
           <div key={i} className="flex">
-            <span className="mr-5 w-4 flex-none select-none text-right text-slate-600">{i + 1}</span>
+            <span className="mr-5 w-4 flex-none select-none text-right text-neutral-500">{i + 1}</span>
             <code className="flex-none whitespace-pre">{line}</code>
           </div>
         ))}
@@ -53,34 +53,34 @@ function CodeCard() {
 
 export default function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden pt-32 sm:pt-40">
-      {/* background */}
-      <div className="grid-bg pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]" />
-      <div className="pointer-events-none absolute -top-40 left-1/2 h-[480px] w-[780px] -translate-x-1/2 rounded-full bg-accent/10 blur-3xl" />
+    <section id="top" className="relative overflow-hidden pt-28 sm:pt-36">
+      <div className="dot-bg pointer-events-none absolute inset-0" />
 
-      <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-5 pb-20 sm:px-8 sm:pb-28 lg:grid-cols-[1.15fr_1fr]">
+      <div className="relative mx-auto grid max-w-6xl items-center gap-16 px-5 pb-20 sm:px-8 sm:pb-24 lg:grid-cols-[1.15fr_1fr]">
         <div className="min-w-0 animate-fade-up">
-          <div className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-3 py-1.5 text-xs font-medium text-accent">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
+          <span className="sticker -rotate-2 bg-brut-lime">
+            <span className="relative flex h-2.5 w-2.5">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-ink opacity-50" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-ink" />
             </span>
             {profile.status}
-          </div>
+          </span>
 
-          <p className="mt-6 font-mono text-sm text-slate-400">Hi, I'm</p>
-          <h1 className="mt-2 font-display text-5xl font-bold tracking-tight text-white sm:text-6xl lg:text-7xl">
+          <p className="mt-8 font-mono text-sm font-semibold text-ink-muted">Hi, I'm</p>
+          <h1 className="mt-2 font-display text-[3.4rem] font-bold leading-[0.95] tracking-tight sm:text-7xl lg:text-[5.25rem]">
             {profile.name}
           </h1>
-          <p className="mt-3 font-display text-2xl font-medium text-accent sm:text-3xl">{profile.role}</p>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-400">{profile.tagline}</p>
+          <p className="mt-6 inline-block -rotate-1 rounded-md border-3 border-ink bg-brut-yellow px-3 py-1 font-display text-xl font-bold shadow-brut sm:text-2xl">
+            {profile.role}
+          </p>
+          <p className="mt-7 max-w-xl text-lg leading-relaxed text-ink-soft">{profile.tagline}</p>
 
-          <p className="mt-4 flex items-center gap-1.5 text-sm text-slate-500">
+          <p className="mt-4 flex items-center gap-1.5 text-sm font-semibold text-ink-muted">
             <MapPin className="h-4 w-4" />
             {profile.location}
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          <div className="mt-9 flex flex-wrap items-center gap-4">
             <a href="#projects" className="btn-primary">
               View my work
               <ArrowRight className="h-4 w-4" />
@@ -104,8 +104,13 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="min-w-0 animate-fade-up [animation-delay:150ms]">
-          <CodeCard />
+        <div className="relative min-w-0 animate-fade-up [animation-delay:150ms]">
+          <div className="lg:rotate-1">
+            <CodeCard />
+          </div>
+          <span className="sticker absolute -bottom-5 left-4 rotate-[-4deg] bg-brut-blue sm:left-8">
+            Building Smart SDLC
+          </span>
         </div>
       </div>
     </section>
