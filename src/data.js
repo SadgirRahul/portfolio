@@ -126,7 +126,7 @@ export const certificates = [
   {
     title: 'IBM Full Stack Software Developer Professional Certificate',
     issuer: 'IBM · Coursera',
-    link: 'https://drive.google.com/file/d/1lmk4v6xW2A2Ymjzu0F-vi90djh44v32B/view?usp=drivesdk',
+    link: 'https://drive.google.com/file/d/15yLzSJT54d1sAOceMY3vHENS2si5Kh5D/view',
   },
   {
     title: 'IBM Basics of Software Development',
