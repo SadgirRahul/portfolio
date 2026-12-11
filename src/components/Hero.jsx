@@ -105,7 +105,7 @@ export default function Hero({ ready = true }) {
               View my work
               <ArrowRight className="h-4 w-4" />
             </a>
-            <a href={profile.resume} target="_blank" rel="noreferrer" className="btn-ghost">
+            <a href={profile.resumeDownload} target="_blank" rel="noreferrer" className="btn-ghost">
               <Download className="h-4 w-4" />
               Download resume
             </a>

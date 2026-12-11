@@ -15,7 +15,8 @@ npm run dev        # http://localhost:5173
 
 All text (profile, skills, projects, certificates, education) is in `src/data.js`.
 
-- **Resume:** put your PDF at `public/Rahul_Sadgir_Resume.pdf`.
+- **Resume:** hosted on Google Drive; the links are `resume` and `resumeDownload` in `src/data.js`.
+  To update it, upload the new PDF in Drive with **Manage versions** so the link stays the same.
 - **Project screenshot:** put an image in `public/` and set `image: '/your-file.png'` on the project in `src/data.js`; it replaces the drawn visual.
 - **Demo video:** set `demo: 'https://...'` on a project to show a "Watch demo" button.
 

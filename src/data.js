@@ -10,8 +10,11 @@ export const profile = {
   location: 'Pune, India',
   email: 'rahulsadgir31@gmail.com',
   status: 'Open to SDE internships',
-  // Put your compiled resume PDF in the public/ folder with this exact name.
-  resume: '/Rahul_Sadgir_Resume.pdf',
+  // Resume on Google Drive (shared as "Anyone with the link"). To update it,
+  // replace the file in Drive with "Manage versions" so the link stays the same.
+  // `resume` opens it in Drive's viewer; `resumeDownload` downloads the PDF.
+  resume: 'https://drive.google.com/file/d/1R9xbo31zdWJH1wx3O_lmfXGnK9j7ImwN/view',
+  resumeDownload: 'https://drive.google.com/uc?export=download&id=1R9xbo31zdWJH1wx3O_lmfXGnK9j7ImwN',
   links: {
     github: 'https://github.com/SadgirRahul',
     linkedin: 'https://www.linkedin.com/in/rahul-sadgir-987777329',
