@@ -39,11 +39,9 @@ export default {
         'brut-lg': '8px 8px 0 0 #111111',
         'brut-xl': '12px 12px 0 0 #111111',
       },
+      // Entrance and scroll animations use framer-motion (src/components/motion).
+      // These two are continuous loops, kept in CSS.
       keyframes: {
-        'fade-up': {
-          '0%': { opacity: '0', transform: 'translateY(16px)' },
-          '100%': { opacity: '1', transform: 'translateY(0)' },
-        },
         flow: {
           '0%': { left: '-12%' },
           '100%': { left: '100%' },
@@ -54,7 +52,6 @@ export default {
         },
       },
       animation: {
-        'fade-up': 'fade-up 0.7s ease-out both',
         flow: 'flow 3.2s linear infinite',
         marquee: 'marquee 45s linear infinite',
       },

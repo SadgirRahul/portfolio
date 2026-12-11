@@ -1,10 +1,14 @@
 import { useEffect, useState } from 'react';
+import { m, useReducedMotion } from 'framer-motion';
 import { Menu, X, FileText } from 'lucide-react';
 import { navLinks, profile } from '../data.js';
+import ScrollProgress from './motion/ScrollProgress.jsx';
+import { EASE, t } from './motion/variants.js';
 
-export default function Navbar() {
+export default function Navbar({ ready = true }) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState('');
+  const reduce = useReducedMotion();
 
   // Highlight the link of the section currently in the middle of the screen.
   useEffect(() => {
@@ -22,7 +26,14 @@ export default function Navbar() {
   }, []);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b-3 border-ink bg-paper">
+    // Slides down from above the screen shortly after the hero starts.
+    <m.header
+      className="fixed inset-x-0 top-0 z-50 border-b-3 border-ink bg-paper"
+      initial={reduce ? false : { y: '-110%' }}
+      animate={ready ? { y: 0 } : undefined}
+      transition={{ duration: t(0.6), ease: EASE, delay: t(0.35) }}
+    >
+      <ScrollProgress />
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8" aria-label="Main">
         <a href="#top" className="group flex items-center gap-3" onClick={() => setOpen(false)}>
           <span className="flex h-10 w-10 -rotate-3 items-center justify-center rounded-md border-3 border-ink bg-brut-yellow font-display text-sm font-bold shadow-brut-sm transition-transform group-hover:rotate-3">
@@ -85,6 +96,6 @@ export default function Navbar() {
           </a>
         </div>
       )}
-    </header>
+    </m.header>
   );
 }

@@ -1,7 +1,19 @@
+import { useRef } from 'react';
+import { m, useReducedMotion, useScroll } from 'framer-motion';
 import { Award, Briefcase, ArrowUpRight } from 'lucide-react';
 import Section from './Section.jsx';
-import Reveal from './Reveal.jsx';
+import { Reveal } from './motion/Reveal.jsx';
 import { experience, certificates } from '../data.js';
+
+// The timeline's line draws downward, tied to scroll position: it starts as
+// the list enters the screen and is complete by the time it is 60% up.
+function TimelineLine({ target }) {
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target, offset: ['start 85%', 'end 60%'] });
+  const cls = 'absolute inset-y-0 left-0 w-[3px] origin-top bg-ink';
+  if (reduce) return <span className={cls} aria-hidden="true" />;
+  return <m.span className={cls} style={{ scaleY: scrollYProgress }} aria-hidden="true" />;
+}
 
 // Each certificate card fills with its own colour on hover.
 const hovers = [
@@ -25,16 +37,22 @@ function ColumnTitle({ icon: Icon, color, children }) {
 }
 
 export default function Experience() {
+  const timeline = useRef(null);
+
   return (
     <Section id="experience" index="04" kicker="Experience" title="Experience & certificates" tag="bg-brut-lime">
       <div className="grid gap-12 lg:grid-cols-[1fr_1.35fr] [&>*]:min-w-0">
         <div>
-          <ColumnTitle icon={Briefcase} color="bg-brut-orange">
-            Experience
-          </ColumnTitle>
-          <ol className="ml-2 mt-6 space-y-6 border-l-3 border-ink pl-7">
-            {experience.map((job) => (
-              <Reveal as="li" key={job.company} className="relative">
+          <Reveal>
+            <ColumnTitle icon={Briefcase} color="bg-brut-orange">
+              Experience
+            </ColumnTitle>
+          </Reveal>
+          <ol ref={timeline} className="relative ml-2 mt-6 space-y-6 pl-[31px]">
+            <TimelineLine target={timeline} />
+            {experience.map((job, i) => (
+              // Jobs slide in from alternating sides.
+              <Reveal as="li" key={job.company} variant={i % 2 ? 'right' : 'left'} delay={0.15} className="relative">
                 <span
                   className="absolute -left-[38px] top-6 h-4 w-4 rotate-45 border-3 border-ink bg-brut-yellow"
                   aria-hidden="true"
@@ -61,12 +79,20 @@ export default function Experience() {
         </div>
 
         <div>
-          <ColumnTitle icon={Award} color="bg-brut-pink">
-            Certificates & awards
-          </ColumnTitle>
+          <Reveal>
+            <ColumnTitle icon={Award} color="bg-brut-pink">
+              Certificates & awards
+            </ColumnTitle>
+          </Reveal>
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
             {certificates.map((cert, i) => (
-              <Reveal key={cert.title} delay={i * 50} className="h-full">
+              // Left column slides in from the left, right column from the right.
+              <Reveal
+                key={cert.title}
+                variant={i % 2 ? 'right' : 'left'}
+                delay={(i % 2) * 0.08}
+                className="h-full"
+              >
                 <a
                   href={cert.link}
                   target="_blank"

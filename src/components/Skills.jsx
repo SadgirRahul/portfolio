@@ -1,6 +1,6 @@
 import { Layers, Server, Brain, Database, Braces, Wrench } from 'lucide-react';
 import Section from './Section.jsx';
-import Reveal from './Reveal.jsx';
+import { Reveal, Item } from './motion/Reveal.jsx';
 import { skills } from '../data.js';
 
 const icons = { Layers, Server, Brain, Database, Braces, Wrench };
@@ -20,21 +20,24 @@ export default function Skills() {
         {skills.map((group, i) => {
           const Icon = icons[group.icon] ?? Layers;
           return (
-            <Reveal key={group.title} delay={i * 70} className="h-full">
+            // Each card fades up (staggered across a row), then its icon and
+            // skill badges pop in one by one.
+            <Reveal key={group.title} delay={(i % 3) * 0.08} stagger={0.04} delayChildren={0.2} className="h-full">
               <div className="brut-card brut-lift h-full p-6">
                 <div className="flex items-center gap-3">
-                  <span
+                  <Item
+                    variant="pop"
                     className={`flex h-11 w-11 items-center justify-center rounded-md border-3 border-ink ${colors[i % colors.length]}`}
                   >
                     <Icon className="h-5 w-5" strokeWidth={2.25} />
-                  </span>
+                  </Item>
                   <h3 className="font-display text-xl font-bold">{group.title}</h3>
                 </div>
                 <div className="mt-5 flex flex-wrap gap-2">
                   {group.items.map((item) => (
-                    <span key={item} className="chip">
+                    <Item as="span" variant="pop" key={item} className="chip">
                       {item}
-                    </span>
+                    </Item>
                   ))}
                 </div>
               </div>
