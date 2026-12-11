@@ -2,6 +2,8 @@
 
 Personal portfolio site built with React, Vite and Tailwind CSS.
 
+**Live:** https://rahulsadgir.vercel.app
+
 ## Run locally
 
 ```bash
@@ -26,6 +28,8 @@ npm run preview    # serve the built site locally
 
 ## Deploy (Vercel)
 
-1. Push this folder to a GitHub repository.
-2. On vercel.com, choose **Add New → Project**, import the repository and keep the detected Vite settings.
-3. Every push to `main` redeploys the site.
+Deployed on Vercel from this repository; every push to `main` redeploys https://rahulsadgir.vercel.app.
+
+To set it up again: on vercel.com, choose **Add New → Project**, import the repository through the GitHub
+connection (not by pasting the URL), keep the detected Vite settings, then add `rahulsadgir.vercel.app`
+under **Settings → Domains**.
