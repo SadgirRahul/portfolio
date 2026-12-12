@@ -13,8 +13,8 @@ export const profile = {
   // Resume on Google Drive (shared as "Anyone with the link"). To update it,
   // replace the file in Drive with "Manage versions" so the link stays the same.
   // `resume` opens it in Drive's viewer; `resumeDownload` downloads the PDF.
-  resume: 'https://drive.google.com/file/d/1R9xbo31zdWJH1wx3O_lmfXGnK9j7ImwN/view',
-  resumeDownload: 'https://drive.google.com/uc?export=download&id=1R9xbo31zdWJH1wx3O_lmfXGnK9j7ImwN',
+  resume: 'https://drive.google.com/file/d/1XjiCuDkOgT4LC6Q-mOsYDOLOsSrsQgUs/view',
+  resumeDownload: 'https://drive.google.com/uc?export=download&id=1XjiCuDkOgT4LC6Q-mOsYDOLOsSrsQgUs',
   links: {
     github: 'https://github.com/SadgirRahul',
     linkedin: 'https://www.linkedin.com/in/rahul-sadgir-987777329',
