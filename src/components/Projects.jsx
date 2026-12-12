@@ -2,6 +2,7 @@ import { ArrowUpRight, CirclePlay, Sparkles } from 'lucide-react';
 import Section from './Section.jsx';
 import { Reveal, Item } from './motion/Reveal.jsx';
 import { SdlcVisual, RoadVisual } from './ProjectVisuals.jsx';
+import DemoVideo from './DemoVideo.jsx';
 import { GithubIcon } from './BrandIcons.jsx';
 import { projects } from '../data.js';
 
@@ -9,6 +10,7 @@ const visuals = { sdlc: SdlcVisual, road: RoadVisual };
 const bullets = ['bg-brut-yellow', 'bg-brut-pink', 'bg-brut-lime', 'bg-brut-blue', 'bg-brut-orange'];
 
 function ProjectMedia({ project }) {
+  if (project.video) return <DemoVideo video={project.video} title={project.title} />;
   if (project.image) {
     return (
       <img

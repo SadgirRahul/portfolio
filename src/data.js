@@ -78,6 +78,15 @@ export const projects = [
     // To use a screenshot instead of the drawn visual, put the file in public/
     // and set image: '/smart-sdlc.png'
     image: null,
+    // Short silent preview on the card (files in public/demos). It replaces the
+    // drawn visual; remove this block to go back to it.
+    video: {
+      mp4: '/demos/smart-sdlc-preview.mp4',
+      webm: '/demos/smart-sdlc-preview.webm',
+      poster: '/demos/smart-sdlc-poster.jpg',
+      alt: 'Screen recording of Smart SDLC taking one project idea through all six phases',
+      caption: 'One project idea taken through all six phases, with code review and tests on a real GitHub repo. AI waits are sped up.',
+    },
     description:
       'Takes a software project from a requirements document to deployment readiness. Six linked phases (requirements, design, development, testing, deployment and maintenance) each build on the approved output of the phase before, and every artefact traces back to a requirement ID.',
     highlights: [
