@@ -10,7 +10,7 @@ const visuals = { sdlc: SdlcVisual, road: RoadVisual };
 const bullets = ['bg-brut-yellow', 'bg-brut-pink', 'bg-brut-lime', 'bg-brut-blue', 'bg-brut-orange'];
 
 function ProjectMedia({ project }) {
-  if (project.video) return <DemoVideo video={project.video} title={project.title} />;
+  if (project.video) return <DemoVideo video={project.video} />;
   if (project.image) {
     return (
       <img

@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
-import { Pause, Play } from 'lucide-react';
 import { useInView, useReducedMotion } from 'framer-motion';
 
 // A short, silent screen recording on the card's blue panel. Nothing but the
 // poster is downloaded until the card scrolls into view; then it plays in a
 // loop, and it pauses again off screen. Visitors who prefer reduced motion see
-// the poster and can start it themselves.
-export default function DemoVideo({ video, title }) {
+// the poster. There is no visible control: clicking the video (or Space/Enter
+// when it has keyboard focus) pauses or resumes it, so looping motion can
+// still be stopped.
+export default function DemoVideo({ video }) {
   const ref = useRef(null);
   const inView = useInView(ref, { amount: 0.4 });
   const reduce = useReducedMotion();
@@ -17,31 +18,20 @@ export default function DemoVideo({ video, title }) {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    // play() is refused in some power-saving modes; the poster and button stay.
+    // play() is refused in some power-saving modes; the poster stays.
     if (inView && wanted) el.play().catch(() => {});
     else el.pause();
   }, [inView, wanted]);
+
+  const toggle = () => setChoice(!playing);
 
   return (
     <div className="relative flex h-full flex-col justify-center gap-5 overflow-hidden rounded-lg border-3 border-ink bg-brut-blue p-4 sm:p-6">
       <div className="dot-bg pointer-events-none absolute inset-0" />
 
-      <div className="relative flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] font-bold uppercase tracking-wider">
-        <span>Screen recording</span>
-        <button
-          type="button"
-          onClick={() => setChoice(!playing)}
-          aria-label={`${playing ? 'Pause' : 'Play'} the ${title} demo`}
-          className="flex items-center gap-1.5 rounded-md border-2 border-ink bg-white px-2 py-1 uppercase shadow-brut-sm hover:bg-brut-yellow"
-        >
-          {playing ? <Pause className="h-3 w-3" strokeWidth={3} /> : <Play className="h-3 w-3" strokeWidth={3} />}
-          {playing ? 'Pause' : 'Play'}
-        </button>
-      </div>
-
       <video
         ref={ref}
-        className="relative aspect-video w-full rounded-md border-3 border-ink bg-white object-cover shadow-brut"
+        className="relative aspect-video w-full cursor-pointer rounded-md border-3 border-ink bg-white object-cover shadow-brut"
         poster={video.poster}
         width="1280"
         height="720"
@@ -49,9 +39,17 @@ export default function DemoVideo({ video, title }) {
         muted
         loop
         playsInline
+        tabIndex={0}
+        onClick={toggle}
+        onKeyDown={(e) => {
+          if (e.key === ' ' || e.key === 'Enter') {
+            e.preventDefault();
+            toggle();
+          }
+        }}
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
-        aria-label={video.alt}
+        aria-label={`${video.alt}. ${playing ? 'Playing; press to pause.' : 'Paused; press to play.'}`}
       >
         {/* MP4 first: it is the smaller file, and WebM is the fallback. */}
         <source src={video.mp4} type="video/mp4" />
